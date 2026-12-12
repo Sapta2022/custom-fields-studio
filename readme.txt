@@ -33,6 +33,17 @@ Text, textarea, WYSIWYG, number, range, email, URL, password, select, checkbox, 
 * Optional per-language options for Polylang and WPML sites
 * Google Map field works with typed coordinates, and adds a searchable map when you add a Google Maps API key
 
+**Fieldloom Pro (optional add-on)**
+
+Fieldloom works fully without Pro. Pro is a separate paid add-on, sold by the plugin author, for sites that need more:
+
+* ACF Importer: bring ACF field groups into Fieldloom, with every conversion gap listed
+* Advanced Validation: length, pattern, range and unique-value rules
+* AEO & Schema: JSON-LD schema, a Quick answer and FAQ box, and an optional llms.txt
+* Team & Structure: role permissions per field group, revisions and a post type manager
+
+Pro is sold as one bundle for $15 a year per site, with updates and support included; single packages are coming soon. See the details and pricing at https://sapatarshi.in/fieldloom-pro/
+
 == Installation ==
 
 1. Upload the plugin to `/wp-content/plugins/fieldloom/`, or install it from the Plugins screen.
@@ -65,6 +76,10 @@ Values are saved as post, user, term or option meta in your own database. The on
 = Where are local JSON files saved? =
 
 Local JSON is off by default. When you turn it on under Field Groups > Tools, field groups are saved as JSON files in `wp-content/uploads/fieldloom/json/`. The plugin does not write to theme or plugin folders.
+
+= Is there a Pro version? =
+
+Yes. Fieldloom Pro is an optional add-on with an ACF importer, advanced validation, AEO and schema markup, and team permissions. Everything in this plugin stays free. Details: https://sapatarshi.in/fieldloom-pro/
 
 == External services ==
 
