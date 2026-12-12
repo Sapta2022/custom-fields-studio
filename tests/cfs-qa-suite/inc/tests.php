@@ -389,7 +389,7 @@ function cfstudio_qa_run_tests() {
 		}
 		$t( 'Option flexible loop', array( 'notice:Planned maintenance:true' ) === $ban, $ban );
 		global $wpdb;
-		$t( 'Option values stored in wp_options, not autoloaded', 'no' === $wpdb->get_var( "SELECT autoload FROM {$wpdb->options} WHERE option_name='options_qa_opt_text'" ) );
+		$t( 'Option values stored in wp_options, not autoloaded', in_array( $wpdb->get_var( "SELECT autoload FROM {$wpdb->options} WHERE option_name='options_qa_opt_text'" ), array( 'no', 'off' ), true ) );
 		$t( 'Option reference key stored', '' !== (string) get_option( 'options__qa_opt_text' ) );
 		$t( 'Option field invisible on a page', null === cfstudio_get_field( 'qa_opt_text', $P1 ) );
 		$t( '[cfstudio post_id="option"] shortcode (text)', false !== strpos( do_shortcode( '[cfstudio field="qa_opt_text" post_id="option"]' ), 'Just another QA site' ) );

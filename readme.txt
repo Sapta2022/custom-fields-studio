@@ -2,9 +2,9 @@
 Contributors: sapta2022
 Tags: custom fields, repeater, flexible content, blocks, options page
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 0.14.0
+Stable tag: 0.14.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -86,6 +86,12 @@ Both services are provided by Google: [Google Maps Platform Terms of Service](ht
 
 == Changelog ==
 
+= 0.14.1 =
+* Tested with WordPress 7.2.
+* Replaced the deprecated `jQuery.isArray()` in conditional logic with `Array.isArray()`, ahead of jQuery 4.
+* Custom blocks now use block API version 3 (the iframe editor) and no longer log a deprecation warning in WordPress 6.9 and later.
+* Fix: blocks saved before 0.14.0 showed empty after updating, because their values were stored under the old `cfs` name. They are read again.
+
 = 0.14.0 =
 * The plugin is now called Fieldloom Custom Fields (text domain `fieldloom`).
 * The shortcode is now `[cfstudio]`. Existing `[cfs]` shortcodes in post content are updated automatically.
@@ -114,6 +120,9 @@ Both services are provided by Google: [Google Maps Platform Terms of Service](ht
 * JSON import/export and local JSON sync, REST API, extra location rules, clone field, user and term fields.
 
 == Upgrade Notice ==
+
+= 0.14.1 =
+Tested with WordPress 7.2. Blocks saved before 0.14.0 show their values again, and custom blocks use block API version 3.
 
 = 0.14.0 =
 Renamed to Fieldloom Custom Fields. The shortcode is now [cfstudio] and local JSON files move to the uploads folder; turn local JSON on again under Tools.

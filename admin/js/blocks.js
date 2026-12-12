@@ -126,7 +126,7 @@
 
 	window.cfstudioBlocks.blocks.forEach( function ( def ) {
 		wp.blocks.registerBlockType( def.name, {
-			apiVersion: 2,
+			apiVersion: 3,
 			title: def.title,
 			description: def.description,
 			category: def.category,

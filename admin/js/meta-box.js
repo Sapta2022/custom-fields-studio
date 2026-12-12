@@ -525,7 +525,7 @@
 	}
 
 	function ruleMatches( rule, actual ) {
-		var arr = $.isArray( actual );
+		var arr = Array.isArray( actual );
 		var want = String( rule.value );
 		switch ( rule.operator ) {
 			case '==':
