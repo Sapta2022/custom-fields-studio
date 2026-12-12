@@ -145,7 +145,7 @@ class CFStudio_Blocks {
 			register_block_type(
 				$name,
 				array(
-					'api_version'     => 2,
+					'api_version'     => 3,
 					'title'           => $block['title'],
 					'description'     => $block['description'],
 					'category'        => $block['category'],
@@ -189,7 +189,12 @@ class CFStudio_Blocks {
 
 		if ( '' !== $form && strlen( $form ) <= self::MAX_FORM ) {
 			parse_str( $form, $parsed );
-			$posted = isset( $parsed['cfstudio'] ) && is_array( $parsed['cfstudio'] ) ? $parsed['cfstudio'] : array();
+			if ( isset( $parsed['cfstudio'] ) && is_array( $parsed['cfstudio'] ) ) {
+				$posted = $parsed['cfstudio'];
+			} elseif ( isset( $parsed['cfs'] ) && is_array( $parsed['cfs'] ) ) {
+				// Blocks saved before the 0.14.0 rename stored their values under `cfs[...]`.
+				$posted = $parsed['cfs'];
+			}
 		}
 
 		CFStudio_Meta_Box::save_groups( $groups, 'block', $posted );
